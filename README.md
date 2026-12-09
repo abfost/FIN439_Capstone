@@ -21,7 +21,7 @@ The app checks the response fields and that the quote appears verbatim. An analy
 
 The prototype asks whether Meridian should consider adding a 1% direct Amazon position in a September 1, 2026 historical simulation. It shows how downside from the corporate valuation consumes a portfolio stress-loss budget. The 0.50% portfolio loss budget and 20% valuation margin of safety are provisional committee assumptions for review. Passing the screen advances the idea to portfolio review.
 
-The funding comparison compares historical annualized return, volatility, reserves, direct downside and indirect Amazon exposure. The historical return hurdle is 6.50% and the reserve minimum is 3%. The comparison assumes fixed weights and excludes trading costs. See the [executed funding table](docs/funding-validation.md) and [changed-input results](docs/amzn-price-validation.md).
+The funding comparison compares historical annualized return, volatility, reserves, direct downside and indirect Amazon exposure. The historical return hurdle is 6.50% and the reserve minimum is 3%. The comparison assumes fixed weights and excludes trading costs. See the [executed dashboard results](docs/executed-output.md) and [changed-input results](docs/amzn-price-validation.md).
 
 ## Reuse and timing
 
