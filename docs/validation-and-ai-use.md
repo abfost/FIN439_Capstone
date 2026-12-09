@@ -4,7 +4,7 @@
 
 ## AI use and analyst review
 
-ChatGPT assisted with drafting the changed-input prediction, implementing and checking the Streamlit scenario and funding features, and organizing the written evidence. Purdue GenAI Studio generated the filing-review response through the manual workflow. The analyst ran the scenario, reviewed the filing output, and evaluated the suggested CapEx verification. The exact model name in the manual run was not recorded. A subsequent live API run used the configured model ID gpt-oss:120b and passed the app checks, as documented below.
+ChatGPT assisted with implementing and checking the Streamlit scenario and funding features, and organizing the written evidence. Purdue GenAI Studio generated the filing-review response through the manual workflow. The analyst ran the scenario, reviewed the filing output, and evaluated the suggested CapEx verification. The exact model name in the manual run was not recorded. A subsequent live API run used the configured model ID gpt-oss:120b and passed the app checks, as documented below.
 
 The $80 scenario tests the valuation-to-portfolio handoff. A passing result advances the sleeve for review. The system itself remains marked **Revise before decision use**.
 
@@ -121,7 +121,7 @@ The locked $80 prediction was present in local Git before the run. The repositor
 
 ## Pre-run GitHub funding scenario
 
-The prediction was recorded at 2026-12-09 12:46:38 -05:00, with AI assistance, and pushed to GitHub before the dashboard run at commit [47d28aa5a0b7b37049ecfb208df36e66f0b07fa7](https://github.com/abfost/FIN439_Capstone/commit/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7). The [prediction file at that commit](https://github.com/abfost/FIN439_Capstone/blob/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7/docs/fresh-locked-prediction.md) records the expected direction and committee effect. The test changed the direct AMZN weight from 1.00% to 0.75% in the VT-funded scenario. Historical price, DCF inputs and funding method stayed fixed.
+The prediction was recorded at 2026-12-09 12:46:38 -05:00 and pushed to GitHub before the dashboard run at commit [47d28aa5a0b7b37049ecfb208df36e66f0b07fa7](https://github.com/abfost/FIN439_Capstone/commit/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7). The [prediction file at that commit](https://github.com/abfost/FIN439_Capstone/blob/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7/docs/fresh-locked-prediction.md) records the expected direction and committee effect. The test changed the direct AMZN weight from 1.00% to 0.75% in the VT-funded scenario. Historical price, DCF inputs and funding method stayed fixed.
 
 | Observed output, Sell VT | Before | After |
 |---|---:|---:|
