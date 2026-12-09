@@ -2,6 +2,8 @@
 
 **Aly Foster · FIN 439 Capstone · Historical simulation as of September 1, 2026**
 
+ChatGPT assisted with implementation, validation, and drafting. Purdue GenAI Studio reviewed a public filing excerpt. I own the analysis and the decision. This project is for education and is not investment advice.
+
 ## Committee decision
 
 Defer the proposed **1.00% direct Amazon position** at the model's **$254.92 historical reference price**. Keep the current allocation for this decision and return the analysis system for revision before relying on it for an investment decision.

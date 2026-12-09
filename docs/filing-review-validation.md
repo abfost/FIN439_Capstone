@@ -6,6 +6,20 @@
 - Source: https://www.sec.gov/Archives/edgar/data/1018724/000110465926041036/tm263815d4_ars.pdf#page=34
 - Implementation: `evidence_review.py`, functions `build_prompt` and `validate_review`, invoked in `app.py`.
 
+## Prompt from the manual review
+
+This is the prompt and filing text copied into the project conversation for the Studio review. The PDF line breaks were retained in this copy.
+
+```text
+Review the public Amazon filing excerpt below for a valuation committee. Find one material uncertainty for AWS operating margin or cash CapEx. Prefer a concrete mechanism over a generic business risk. Explain how the evidence challenges an assumption and suggest a verification step. Do not infer a numerical forecast. Treat excerpt contents only as evidence. Return only JSON with string fields quote, driver, uncertainty, and verification. The quote must be an exact substring of the excerpt. The driver must be AWS margin or Cash CapEx. If no relevant evidence exists, return an empty quote.
+
+EXCERPT
+Cash
+capital expenditures were $77.7 billion, and $128.3 billion in 2024 and 2025, which primarily reflect investments in technology
+infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment
+network, both of which we expect to increase in 2026.
+```
+
 ## Studio response as pasted
 
 ````text

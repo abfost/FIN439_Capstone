@@ -2,7 +2,7 @@
 
 ChatGPT assisted with implementation, documentation, and validation. Purdue GenAI Studio generated the filing-review response. See the [validation and AI-use record](docs/validation-and-ai-use.md).
 
-For education only. This is not investment advice.
+I own the analysis and the decision. This project is for education and is not investment advice.
 
 ## Run the prototype
 

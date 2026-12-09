@@ -1,6 +1,6 @@
 item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,frozen_or_commit_id,notes
 Research evolution,no,https://github.com/abfost/FIN439_Capstone/blob/master/docs/research-evolution.md,Capstone research evolution,,,pending,,Retained for comparison. The capstone brief says neither edition is submitted.
-Repository,yes,https://github.com/abfost/FIN439_Capstone,Amazon | Meridian Investment Review,,,pending,,Repository pushed. Instructor access pending.
+Repository,yes,https://github.com/abfost/FIN439_Capstone,Amazon | Meridian Investment Review,,,public link opened without credentials,,Repository pushed. Executed output returned HTTP 200 without authentication.
 Visible executed output,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/executed-output.md,Executed capstone baseline and funding results,2026-09-01,,pending,,Generated from the app model.
 Decision memo or deck,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/decision-memo.md,Meridian Investment Committee | Amazon decision memo,2026-09-01,,pending,,Markdown per the course capstone checklist.
 Validation and AI use,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/validation-and-ai-use.md,Capstone validation and AI use,,,pending,,Markdown per the course capstone checklist. Pre-run commit is recorded inside.

@@ -2,7 +2,7 @@
 
 *By Aly Foster · FIN 439 Capstone*
 
-I built this dashboard as a course project and educational simulation for a hypothetical investment committee. I used ChatGPT to help draft, implement, and test parts of the project, and Purdue GenAI Studio to review a public filing excerpt. I ran the scenario and reviewed the evidence behind the recommendation. The results use a historical September 1, 2026 simulation and are for educational use.
+I built this dashboard as a course project and educational simulation for a hypothetical investment committee. I used ChatGPT to help draft, implement, and test parts of the project, and Purdue GenAI Studio to review a public filing excerpt. I ran the scenario and reviewed the evidence behind the recommendation. I own the analysis and the decision. The results use a historical September 1, 2026 simulation. This project is for education and is not investment advice.
 
 A 1% position sounds small. But once I started working through what Meridian would have to sell to buy Amazon, I realized I was answering two questions at once. Is Amazon attractive at the price in my model? And if it is, which part of the existing portfolio should pay for it?
 
