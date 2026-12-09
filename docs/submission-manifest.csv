@@ -1,0 +1,15 @@
+item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,frozen_or_commit_id,notes
+Research-Evolution.pdf,yes,docs/Capstone_Edition_B.md,Capstone research evolution,,,pending,,Edition B draft. Original Capstone Edition A and final export pending.
+Repository,yes,,Amazon | Meridian Investment Review,,,pending,,GitHub URL and final commit pending. Local repository has no remote configured.
+Visible executed output,yes,docs/funding-validation.md,Post-trade funding comparison,2026-09-01,,pending,,Verified table results and source notes.
+Decision memo or deck,yes,docs/decision-memo.md,Meridian Investment Committee | Amazon decision memo,2026-09-01,,pending,,Markdown draft. Final submission format to confirm.
+Validation-and-AI-Use.pdf,yes,docs/validation-and-ai-use.md,Capstone validation and AI use,,,pending,,Markdown draft. Pre-run commit is recorded inside. Final export pending if required.
+Video 1,yes,,Research evolution and filing review,max 6:00,,pending,,Add video URL and actual timestamps for research evidence and challenged AI output.
+Transcript Video 1,yes,,Corrected transcript 1,,,pending,,Save as docs/transcript-video-1.txt after recording.
+Video 2,yes,,Codebase and changed-input test,max 10:00,,pending,,Add video URL and actual timestamps for architecture reproduction and validation.
+Transcript Video 2,yes,,Corrected transcript 2,,,pending,,Save as docs/transcript-video-2.txt after recording.
+Video 3,yes,,Investment committee recommendation,max 8:00,,pending,,Add video URL and actual timestamps for app demo risk and two-part ask.
+Transcript Video 3,yes,,Corrected transcript 3,,,pending,,Save as docs/transcript-video-3.txt after recording.
+Optional deployed output,no,,Optional hosted dashboard,,,pending,,Local app and visible output available.
+Launch-post draft,yes,docs/launch-post.md,What would make a 1% Amazon position worth taking?,,,pending,,Substack-ready draft.
+AI-component pointer,yes,evidence_review.py,Public filing excerpt review,,,pending,,build_prompt and validate_review called from app.py. Manual evidence in docs/filing-review-validation.md.

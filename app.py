@@ -2,8 +2,9 @@
 
 import streamlit as st
 
-from decision import baseline_decision
+from decision import RESERVE, TARGET, baseline_decision, funding_statistics
 from evidence_review import build_prompt, request_review, validate_review
+from valuation import DEFAULTS, run_analysis
 
 st.set_page_config(page_title="Amazon | Meridian Investment Review")
 st.title("Amazon | Meridian Investment Review")
@@ -44,15 +45,24 @@ scenarios = [
 ]
 amzn_drop = max(0.0, 1 - result["downside_value"] / result["reference_price"])
 current_loss = vt * amzn_weight_in_vt * amzn_drop
+funding_metrics, funding_months = funding_statistics(scenarios, weights)
 rows = []
 for name, sgov_weight, vt_weight, direct_amzn in scenarios:
     indirect_amzn = vt_weight * amzn_weight_in_vt
     total_amzn = direct_amzn + indirect_amzn
     scenario_loss = total_amzn * amzn_drop
+    annual_return, annual_volatility = funding_metrics[name]
     rows.append({
         "Scenario": name,
+        "Historical annualized return": f"{annual_return:.2%}",
+        "Annualized volatility": f"{annual_volatility:.2%}",
+        "Return hurdle": "Pass" if annual_return >= TARGET else "Fail",
         "SGOV": f"{sgov_weight:.2%}",
         "VT": f"{vt_weight:.2%}",
+        "Reserve check": "Pass" if sgov_weight >= RESERVE else "Fail",
+        "Direct loss check": (
+            "Pass" if direct_amzn <= result["max_direct_weight"] else "Fail"
+        ),
         "Direct AMZN": f"{direct_amzn:.2%}",
         "AMZN through VT": f"{indirect_amzn:.2%}",
         "Total AMZN": f"{total_amzn:.2%}",
@@ -62,12 +72,59 @@ for name, sgov_weight, vt_weight, direct_amzn in scenarios:
 
 st.table(rows)
 st.caption(
+    f"Reserve minimum: {RESERVE:.0%}. Direct loss check uses the model's "
+    f"direct-position loss limit. Return hurdle: {TARGET:.2%}. "
+    f"Risk and return use {funding_months} aligned monthly observations, fixed "
+    "target weights and no transaction costs. AMZN uses historical month-end closes."
+)
+st.caption(
     "VT held 2.28% in AMZN as of April 30, 2026. "
     "[Holdings data](https://etflayers.com/en/funds/vt/?as_of=2026-04-30) · "
     "[SEC filing published June 26, 2026]"
     "(https://www.sec.gov/Archives/edgar/data/857489/000085748926000188/0000857489-26-000188-index.htm)"
 )
-st.json(result)
+with st.expander("View baseline calculation details"):
+    st.json(result)
+
+if st.checkbox("Run hypothetical $80 AMZN price scenario"):
+    scenario = baseline_decision(scenario_price=80.0)
+    st.write("Scenario price: $80.00")
+    st.write(f"Scenario action: {scenario['action']}")
+    st.metric("Scenario direct-position loss", f"{scenario['stressed_loss']:.3%}")
+    st.write("Valuation check:", "Pass" if scenario["valuation_pass"] else "Fail")
+    st.write("Loss limit check:", "Pass" if scenario["loss_budget_pass"] else "Fail")
+
+with st.expander("Valuation sensitivity and equity bridge"):
+    base = run_analysis({})
+    st.caption("Estimated value per share as WACC and terminal growth change.")
+    growth_rates = (0.02, DEFAULTS["terminal_growth"], 0.04)
+    wacc_rates = (0.09, DEFAULTS["wacc"], 0.12)
+    sensitivity = []
+    for wacc in wacc_rates:
+        row = {"WACC": f"{wacc:.2%}"}
+        for growth in growth_rates:
+            value = run_analysis({"wacc": wacc, "terminal_growth": growth})
+            row[f"Growth {growth:.0%}"] = f"${value['value_per_share']:.2f}"
+        sensitivity.append(row)
+    st.table(sensitivity)
+    st.markdown("**Operating scenarios**")
+    bull = run_analysis({"operating_margin_change": 0.01})
+    st.table([
+        {"Case": "Bear", "Assumptions": "Operating margin −1 pp, CapEx / revenue +2 pp",
+         "Value per share": f"${result['downside_value']:.2f}"},
+        {"Case": "Base", "Assumptions": "Model baseline",
+         "Value per share": f"${base['value_per_share']:.2f}"},
+        {"Case": "Bull", "Assumptions": "Operating margin +1 pp",
+         "Value per share": f"${bull['value_per_share']:.2f}"},
+    ])
+    terminal_share = base["pv_terminal"] / base["enterprise_value"]
+    st.metric("Terminal value share of base enterprise value", f"{terminal_share:.1%}")
+    st.caption("Base equity bridge. USD millions, except shares and per-share value.")
+    st.table([
+        {"Bridge item": label, "Amount": f"{amount:,.2f}"}
+        for label, amount in base["valuation_bridge"].items()
+    ])
+    st.caption("Provisional bridge uses June 2026 inputs. Debt and lease treatment still require reconciliation.")
 
 st.header("Filing evidence review")
 source = st.text_input("Public filing URL and page")

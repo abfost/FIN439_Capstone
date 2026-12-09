@@ -230,6 +230,14 @@ def run_analysis(inputs: dict[str, Any]) -> dict[str, Any]:
     return {
         "enterprise_value": enterprise_value,
         "equity_value": equity_value,
+        "valuation_bridge": {
+            "Enterprise value": enterprise_value,
+            "Less long-term debt (carrying value)": -debt,
+            "Add cash and equivalents": cash_for_valuation,
+            "Add marketable securities": securities,
+            "Equity value": equity_value,
+            "Shares outstanding (millions)": shares,
+        },
         "value_per_share": value_per_share,
         "upside_downside": (
             value_per_share / TERMINAL_REFERENCE_PRICE - 1
