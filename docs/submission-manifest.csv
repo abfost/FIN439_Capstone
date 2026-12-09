@@ -12,4 +12,4 @@ Video 3,yes,,Investment committee recommendation,max 8:00,,pending,,Add video UR
 Transcript Video 3,yes,,Corrected transcript 3,,,pending,,Save as docs/transcript-video-3.txt after recording.
 Optional deployed output,no,,Optional hosted dashboard,,,pending,,Local app and visible output available.
 Launch-post draft,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/launch-post.md,What would make a 1% Amazon position worth taking?,,,pending,,Substack-ready draft.
-AI-component pointer,yes,https://github.com/abfost/FIN439_Capstone/blob/master/evidence_review.py,Public filing excerpt review,,,pending,,build_prompt and validate_review called from app.py. Manual evidence in docs/filing-review-validation.md.
+AI-component pointer,yes,https://github.com/abfost/FIN439_Capstone/blob/master/evidence_review.py,Public filing excerpt review,,,pending,,request_review calls Purdue GenAI Studio. build_prompt and validate_review handle the evidence. Live and manual results are in the validation record.

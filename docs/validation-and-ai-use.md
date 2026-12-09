@@ -4,7 +4,7 @@
 
 ## AI use and analyst review
 
-ChatGPT assisted with drafting the changed-input prediction, implementing and checking the Streamlit scenario and funding features, and organizing the written evidence. Purdue GenAI Studio generated the filing-review response through the manual workflow. The analyst ran the scenario, reviewed the filing output, and evaluated the suggested CapEx verification. The exact Studio model name was not recorded. The live API route remains untested.
+ChatGPT assisted with drafting the changed-input prediction, implementing and checking the Streamlit scenario and funding features, and organizing the written evidence. Purdue GenAI Studio generated the filing-review response through the manual workflow. The analyst ran the scenario, reviewed the filing output, and evaluated the suggested CapEx verification. The exact model name in the manual run was not recorded. A subsequent live API run used the configured model ID gpt-oss:120b and passed the app checks, as documented below.
 
 The $80 scenario tests the valuation-to-portfolio handoff. A passing result advances the sleeve for review. The system itself remains marked **Revise before decision use**.
 
@@ -133,3 +133,15 @@ The prediction was recorded at 2026-12-09 12:46:38 -05:00, with AI assistance, a
 | Treasury-bill reserve | 65.00% | 65.00% |
 
 The result matched the predicted direction. The smaller trade reduced added look-through downside by about 0.18 percentage points. Direct-position loss at 0.75% was about 0.526% of portfolio value, still above the 0.50% direct limit. The historical headline remained Defer, as predicted. It evaluates the original 1.00% proposal. This test was separate from the earlier $80 price scenario.
+## Live Purdue GenAI Studio check
+
+On December 9, 2026, the dashboard's Purdue GenAI Studio route was exercised with model ID `gpt-oss:120b` and the same Amazon cash CapEx filing excerpt. An initial attempt surfaced the missing-configuration error. Restarting Streamlit with the credential and model set in its PowerShell session resolved it. The displayed result passed JSON, driver and verbatim substring checks.
+
+| Accepted field | Dashboard output |
+|---|---|
+| Quote | both of which we expect to increase in 2026 |
+| Driver | Cash CapEx |
+| Uncertainty | The statement assumes cash capital expenditures will rise in 2026, but it provides no quantitative detail on the size or timing of the required technology infrastructure and fulfillment network investments, making the magnitude of future CapEx materially uncertain. |
+| Verification | Obtain the company's 2026 capital expenditure guidance from later SEC filings or earnings releases, or request a detailed rollout schedule and cost breakdown of the planned AWS data-center and fulfillment network projects to confirm the anticipated increase. |
+
+Analyst review: the quoted expectation supports uncertainty about the amount and timing of spending. The excerpt links the expected increases to technology infrastructure and fulfillment capacity. It gives no basis for a numerical AWS-only CapEx forecast. For the September 1, 2026 historical simulation, any independent filing or earnings release used as evidence must have been public by that date. Subsequent disclosures can inform monitoring. A detailed internal project schedule was not available. The accepted AI output does not change any numerical input or the committee decision.
