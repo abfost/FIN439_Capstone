@@ -1,9 +1,9 @@
 item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,frozen_or_commit_id,notes
-Research evolution,yes,docs/research-evolution.md,Capstone research evolution,,,pending,,Edition B written. Original Capstone Edition A remains unverified.
+Research evolution,no,https://github.com/abfost/FIN439_Capstone/blob/master/docs/research-evolution.md,Capstone research evolution,,,pending,,Retained for comparison. The capstone brief says neither edition is submitted.
 Repository,yes,https://github.com/abfost/FIN439_Capstone,Amazon | Meridian Investment Review,,,pending,,Repository pushed. Instructor access pending.
-Visible executed output,yes,docs/executed-output.md,Executed capstone baseline and funding results,2026-09-01,,pending,,Generated from the app model.
-Decision memo or deck,yes,docs/decision-memo.md,Meridian Investment Committee | Amazon decision memo,2026-09-01,,pending,,Markdown per the course capstone checklist.
-Validation and AI use,yes,docs/validation-and-ai-use.md,Capstone validation and AI use,,,pending,,Markdown per the course capstone checklist. Pre-run commit is recorded inside.
+Visible executed output,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/executed-output.md,Executed capstone baseline and funding results,2026-09-01,,pending,,Generated from the app model.
+Decision memo or deck,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/decision-memo.md,Meridian Investment Committee | Amazon decision memo,2026-09-01,,pending,,Markdown per the course capstone checklist.
+Validation and AI use,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/validation-and-ai-use.md,Capstone validation and AI use,,,pending,,Markdown per the course capstone checklist. Pre-run commit is recorded inside.
 Video 1,yes,,Research evolution and filing review,max 6:00,,pending,,Add video URL and actual timestamps for research evidence and challenged AI output.
 Transcript Video 1,yes,,Corrected transcript 1,,,pending,,Save as docs/transcript-video-1.txt after recording.
 Video 2,yes,,Codebase and changed-input test,max 10:00,,pending,,Add video URL and actual timestamps for architecture reproduction and validation.
@@ -11,5 +11,5 @@ Transcript Video 2,yes,,Corrected transcript 2,,,pending,,Save as docs/transcrip
 Video 3,yes,,Investment committee recommendation,max 8:00,,pending,,Add video URL and actual timestamps for app demo risk and two-part ask.
 Transcript Video 3,yes,,Corrected transcript 3,,,pending,,Save as docs/transcript-video-3.txt after recording.
 Optional deployed output,no,,Optional hosted dashboard,,,pending,,Local app and visible output available.
-Launch-post draft,yes,docs/launch-post.md,What would make a 1% Amazon position worth taking?,,,pending,,Substack-ready draft.
-AI-component pointer,yes,evidence_review.py,Public filing excerpt review,,,pending,,build_prompt and validate_review called from app.py. Manual evidence in docs/filing-review-validation.md.
+Launch-post draft,yes,https://github.com/abfost/FIN439_Capstone/blob/master/docs/launch-post.md,What would make a 1% Amazon position worth taking?,,,pending,,Substack-ready draft.
+AI-component pointer,yes,https://github.com/abfost/FIN439_Capstone/blob/master/evidence_review.py,Public filing excerpt review,,,pending,,build_prompt and validate_review called from app.py. Manual evidence in docs/filing-review-validation.md.

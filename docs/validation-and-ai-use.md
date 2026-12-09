@@ -94,3 +94,9 @@ Streamlit AppTest loaded app.py from the extracted ZIP and reproduced the histor
 - The funding comparison estimates historical returns and volatility using fixed weights and excludes transaction costs. The current position is still deferred at the historical price.
 - The $104.50 current-debt reconciliation is a separate check on the $104.81 model baseline. Lease treatment and independent verification of the historical reference price remain open.
 - Studio's accepted response flagged a plausible cash CapEx risk. Its suggested AWS-only test requires a separately sourced AWS spending series. The cited filing excerpt supports checking consolidated spending against the forecast first.
+
+## Cross-component contradiction test
+
+At a hypothetical $80.00 share price, the original downside DCF of $76.16 produced a passing loss screen. To test a disagreement between components, I held the same $80.00 price, $104.81 base DCF, 1.00% proposed allocation, 20% margin of safety and 0.50% loss budget and passed a hypothetical $30.00 downside DCF into the production screen_position function. The $80 price still cleared the $83.84 valuation threshold, but direct downside loss rose to 0.625% and the loss gate failed. Because both gates must pass to advance, this input pair would defer the position. The $30 case is a targeted test input.
+
+The locked $80 prediction was present in local Git before the run. The repository was pushed after the scenario was run. The local commit preserves the recorded prediction and its ordering, but the remote push does not establish a GitHub publication timestamp before execution.
