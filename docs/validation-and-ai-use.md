@@ -118,3 +118,18 @@ I ran the production decision screen with a base value of $100, downside value o
 At a hypothetical $80.00 share price, the original downside DCF of $76.16 produced a passing loss screen. To test a disagreement between components, I held the same $80.00 price, $104.81 base DCF, 1.00% proposed allocation, 20% margin of safety and 0.50% loss budget and passed a hypothetical $30.00 downside DCF into the production screen_position function. The $80 price still cleared the $83.84 valuation threshold, but direct downside loss rose to 0.625% and the loss gate failed. Because both gates must pass to advance, this input pair would defer the position. The $30 case is a targeted test input.
 
 The locked $80 prediction was present in local Git before the run. The repository was pushed after the scenario was run. The local commit preserves the recorded prediction and its ordering, but the remote push does not establish a GitHub publication timestamp before execution.
+
+## Pre-run GitHub funding scenario
+
+The prediction was recorded at 2026-12-09 12:46:38 -05:00, with AI assistance, and pushed to GitHub before the dashboard run at commit [47d28aa5a0b7b37049ecfb208df36e66f0b07fa7](https://github.com/abfost/FIN439_Capstone/commit/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7). The [prediction file at that commit](https://github.com/abfost/FIN439_Capstone/blob/47d28aa5a0b7b37049ecfb208df36e66f0b07fa7/docs/fresh-locked-prediction.md) records the expected direction and committee effect. The test changed the direct AMZN weight from 1.00% to 0.75% in the VT-funded scenario. Historical price, DCF inputs and funding method stayed fixed.
+
+| Observed output, Sell VT | Before | After |
+|---|---:|---:|
+| Direct AMZN weight | 1.00% | 0.75% |
+| Added downside vs. current | 0.69 pp | 0.51 pp |
+| Direct loss check | Fail | Fail |
+| Historical annualized return | 6.78% | 6.77% |
+| Annualized volatility | 5.38% | 5.36% |
+| Treasury-bill reserve | 65.00% | 65.00% |
+
+The result matched the predicted direction. The smaller trade reduced added look-through downside by about 0.18 percentage points. Direct-position loss at 0.75% was about 0.526% of portfolio value, still above the 0.50% direct limit. The historical headline remained Defer, as predicted. It evaluates the original 1.00% proposal. This test was separate from the earlier $80 price scenario.
