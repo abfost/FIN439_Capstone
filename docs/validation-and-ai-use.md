@@ -145,3 +145,7 @@ On December 9, 2026, the dashboard's Purdue GenAI Studio route was exercised wit
 | Verification | Obtain the company's 2026 capital expenditure guidance from later SEC filings or earnings releases, or request a detailed rollout schedule and cost breakdown of the planned AWS data-center and fulfillment network projects to confirm the anticipated increase. |
 
 Analyst review: the quoted expectation supports uncertainty about the amount and timing of spending. The excerpt links the expected increases to technology infrastructure and fulfillment capacity. It gives no basis for a numerical AWS-only CapEx forecast. For the September 1, 2026 historical simulation, any independent filing or earnings release used as evidence must have been public by that date. Subsequent disclosures can inform monitoring. A detailed internal project schedule was not available. The accepted AI output does not change any numerical input or the committee decision.
+
+## Filing-evidence acceptance gate
+
+The dashboard requires a response that passes its structural, driver and verbatim quote checks before an analyst can accept filing evidence for committee review. Acceptance is specific to the current evidence. A fresh review or a change to the active citation clears acceptance. Streamlit AppTest exercised missing evidence, invalid response, valid response awaiting an analyst, acceptance and a changed citation. The historical Defer recommendation remained visible throughout.

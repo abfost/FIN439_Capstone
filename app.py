@@ -137,6 +137,8 @@ if mode == "Manual protocol" and excerpt.strip():
 review_key = (source, excerpt, mode, payload)
 if st.button("Review filing evidence"):
     st.session_state.pop("filing_review", None)
+    st.session_state.pop("analyst_review", None)
+    st.session_state.pop("raw_review", None)
     try:
         if not source.strip() or not excerpt.strip():
             raise ValueError("Enter the filing citation and excerpt.")
@@ -153,5 +155,12 @@ review = st.session_state.get("filing_review")
 if review and review[0] == review_key:
     st.json(review[1])
     st.info("Check the citation, interpretation and proposed verification step before committee use.")
+    if st.button("Accept filing evidence for committee review"):
+        st.session_state["analyst_review"] = review_key
+    if st.session_state.get("analyst_review") == review_key:
+        st.success("Filing evidence accepted for committee review. System approval still requires a separate decision.")
+    else:
+        st.warning("AI response passed the app checks. Filing evidence is pending analyst review.")
 else:
+    st.session_state.pop("analyst_review", None)
     st.warning("Filing evidence is unverified. Committee clearance remains pending.")
